@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>廠區平面圖配置器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>廠區平面圖配置器</h1>
+      <div class="toolbar">
+        <button id="saveBtn">儲存版面</button>
+        <button id="loadBtn">載入版面</button>
+        <button id="exportBtn">匯出檔案</button>
+        <button id="importBtn">匯入檔案</button>
+        <button id="duplicateBtn">複製選取</button>
+        <button id="clearBtn" class="danger">清空物件</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel">
+        <h2>物件庫</h2>
+        <p class="hint">拖曳到右側平面圖即可放置</p>
+        <div id="palette" class="palette"></div>
+
+        <hr class="divider" />
+
+        <h2>平面圖底圖</h2>
+        <div class="field">
+          <label for="planInput">上傳平面圖（PNG/JPG）</label>
+          <input id="planInput" type="file" accept="image/png,image/jpeg,image/webp" />
+        </div>
+        <button id="useBundledPlanBtn">套用內建底圖</button>
+
+        <div class="field row">
+          <label for="planOpacity">底圖透明度</label>
+          <input id="planOpacity" type="range" min="0" max="100" value="78" />
+        </div>
+
+        <div class="field row">
+          <label>
+            <input id="gridToggle" type="checkbox" checked />
+            顯示格線
+          </label>
+        </div>
+
+        <button id="removePlanBtn" class="danger">移除底圖</button>
+
+        <hr class="divider" />
+
+        <h2>長形原料設定</h2>
+        <div class="field">
+          <label for="pxPerMeterInput">比例（每公尺像素）</label>
+          <input id="pxPerMeterInput" type="number" min="5" max="120" step="0.1" value="19.3" />
+        </div>
+        <div class="field">
+          <label for="materialLengthInput">原料長度（公尺）</label>
+          <input id="materialLengthInput" type="number" min="1" max="20" step="0.1" value="6" />
+        </div>
+        <div class="field">
+          <label for="materialDepthInput">料格寬度（公尺）</label>
+          <input id="materialDepthInput" type="number" min="0.3" max="5" step="0.1" value="0.5" />
+        </div>
+        <div class="field">
+          <label for="aisleWidthInput">走道寬度（公尺）</label>
+          <input id="aisleWidthInput" type="number" min="0.4" max="3" step="0.05" value="0.75" />
+        </div>
+        <div class="field">
+          <label for="planHeightMeterInput">圖面總高度（公尺）</label>
+          <input id="planHeightMeterInput" type="number" min="5" max="300" step="0.1" value="65.7" />
+        </div>
+        <button id="calibrateByHeightBtn">依圖高校正比例</button>
+        <button id="calibrate600Btn">用 600 標註校正</button>
+        <p id="calibrateStatus" class="hint">校正方式：先按按鈕，再點 600 的兩端</p>
+        <button id="autoLayoutBtn">AI智慧預排（短邊留走道）</button>
+        <button id="applyDemoBtn">套用我排好的示範版面</button>
+        <hr class="divider" />
+        <h2>動線規劃</h2>
+        <div class="field">
+          <label for="flowWidthInput">主要動線寬度（公尺）</label>
+          <input id="flowWidthInput" type="number" min="0.8" max="5" step="0.1" value="1.5" />
+        </div>
+        <div class="inline-actions">
+          <button id="drawFlowBtn">開始畫動線</button>
+          <button id="clearFlowBtn">清除動線</button>
+        </div>
+        <p id="flowStatus" class="hint">未設定動線時，系統會保留中央主動線</p>
+        <p id="materialHint" class="hint">6M x 50CM 料格尺寸會依比例自動更新</p>
+
+        <hr class="divider" />
+
+        <h2>自訂方塊</h2>
+        <div class="field">
+          <label for="customNameInput">名稱</label>
+          <input id="customNameInput" type="text" value="自訂料格" />
+        </div>
+        <div class="field">
+          <label for="customLengthInput">長度（公尺）</label>
+          <input id="customLengthInput" type="number" min="0.2" max="30" step="0.1" value="6" />
+        </div>
+        <div class="field">
+          <label for="customWidthInput">寬度（公尺）</label>
+          <input id="customWidthInput" type="number" min="0.1" max="10" step="0.1" value="0.5" />
+        </div>
+        <div class="field">
+          <label for="customColorInput">顏色</label>
+          <input id="customColorInput" type="color" value="#ffd8a8" />
+        </div>
+        <button id="addCustomBlockBtn">新增自訂方塊（預設直向）</button>
+
+        <hr class="divider" />
+
+        <h2>旋轉</h2>
+        <div class="inline-actions">
+          <button id="rotateLeftBtn">左轉 90°</button>
+          <button id="rotateRightBtn">右轉 90°</button>
+        </div>
+        <h2>對齊</h2>
+        <div class="move-grid">
+          <button id="moveUpBtn">上對齊</button>
+          <button id="moveLeftBtn">左對齊</button>
+          <button id="moveRightBtn">右對齊</button>
+          <button id="moveDownBtn">下對齊</button>
+          <button id="alignXEndBtn">X軸右對齊</button>
+          <button id="alignYCenterBtn">Y軸置中</button>
+        </div>
+        <h2>群組</h2>
+        <div class="inline-actions">
+          <button id="groupBtn">組成群組</button>
+          <button id="ungroupBtn">取消群組</button>
+        </div>
+        <p class="hint">對齊規則：以目前選取群組為基準</p>
+      </aside>
+
+      <section class="board-wrap">
+        <div class="board-meta">
+          <span id="boardSizeText">平面圖工作區：1000 x 1400</span>
+          <span>提示：雙擊改名，Delete 刪除，R 旋轉</span>
+        </div>
+        <div id="board" class="board" aria-label="floor-plan-board">
+          <img id="planImage" class="plan-image" alt="平面圖底圖" />
+          <div id="gridLayer" class="grid-layer"></div>
+          <svg id="flowLayer" class="flow-layer" aria-label="flow-layer">
+            <polyline id="flowPolyline" class="flow-polyline" points=""></polyline>
+          </svg>
+          <div id="itemLayer" class="item-layer"></div>
+          <div id="selectionBox" class="selection-box"></div>
+        </div>
+      </section>
+    </main>
+
+    <template id="paletteItemTemplate">
+      <button class="palette-item" draggable="true"></button>
+    </template>
+    <input id="importFileInput" type="file" accept="application/json" hidden />
+
+    <script src="app.js"></script>
+  </body>
+</html>

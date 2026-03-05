@@ -1,0 +1,262 @@
+:root {
+  --bg: #f2f6f9;
+  --panel: #ffffff;
+  --accent: #0b6e4f;
+  --accent-soft: #d9f2e8;
+  --danger: #a83232;
+  --line: #d6dde4;
+  --text: #1f2a37;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", "PingFang TC", sans-serif;
+  background: linear-gradient(135deg, #f4f8fb 0%, #ebf3f9 100%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button.danger {
+  border-color: #e2b4b4;
+  color: var(--danger);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 16px;
+  padding: 16px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.panel h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.hint {
+  margin-top: 0;
+  color: #5d6d7e;
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 18px 0;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.field.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.field label {
+  font-size: 14px;
+  color: #334155;
+}
+
+input[type="file"],
+input[type="range"],
+input[type="number"],
+input[type="text"],
+input[type="color"] {
+  width: 100%;
+}
+
+input[type="color"] {
+  min-height: 36px;
+  padding: 2px;
+}
+
+.inline-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.move-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.palette-item {
+  text-align: left;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px dashed #b7c5d3;
+  background: #f8fbfd;
+}
+
+.board-wrap {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.board-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #5d6d7e;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.board {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  height: 1400px;
+  border: 1px solid #b8c7d5;
+  border-radius: 10px;
+  background-color: #fcfeff;
+  overflow: hidden;
+}
+
+.plan-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.78;
+  pointer-events: none;
+  z-index: 1;
+  background: #fff;
+}
+
+.grid-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-image:
+    linear-gradient(to right, #e9eff5 1px, transparent 1px),
+    linear-gradient(to bottom, #e9eff5 1px, transparent 1px);
+  background-size: 25px 25px;
+}
+
+.grid-layer.hidden {
+  display: none;
+}
+
+.flow-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.flow-polyline {
+  fill: none;
+  stroke: #ef4444;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 8 6;
+}
+
+.item-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.selection-box {
+  position: absolute;
+  border: 1px dashed #0b6e4f;
+  background: rgba(11, 110, 79, 0.12);
+  z-index: 5;
+  pointer-events: none;
+  display: none;
+}
+
+.placed-item {
+  position: absolute;
+  border: 1px solid #5f7f99;
+  border-radius: 0;
+  background: var(--accent-soft);
+  color: #15342a;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: move;
+  user-select: none;
+  text-align: center;
+  padding: 0 6px;
+  line-height: 1.2;
+  overflow: hidden;
+}
+
+.placed-item.selected {
+  outline: 2px solid var(--accent);
+}
+
+@media (max-width: 1180px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .board {
+    height: 1000px;
+  }
+}
